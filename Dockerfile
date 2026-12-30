@@ -1,30 +1,46 @@
-# build application
-FROM node:lts AS build
+# Build stage
+FROM node:lts-slim AS build
 WORKDIR /usr/src/app
 
-# copy sources of ui and server
-COPY package.json package-lock.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/server/package.json ./apps/server/package.json
+COPY apps/ui/package.json ./apps/ui/package.json
+
+RUN corepack enable && pnpm install --frozen-lockfile
+
 COPY apps ./apps
-RUN npm i -g pnpm && \
- pnpm install && \
- pnpm build
+RUN pnpm build
 
- # create production image
-#FROM node:lts AS production
-#WORKDIR /usr/src/app
-
-# copy artifacts of ui and serer
-#COPY --from=build /usr/src/app/node_modules ./src/node_modules
-#COPY --from=build /usr/src/app/apps/server/dist ./
-#COPY --from=build /usr/src/app/apps/ui/build ./dist/
-
-# copy and install helper for drizzle
+# Migration dependencies stage
+FROM node:lts-slim AS migrations
 WORKDIR /usr/src/app/db-migrations
-COPY apps/server/drizzle/ ./drizzle/
-COPY docker/ .
+
+COPY docker/package.json docker/package-lock.json ./
+RUN npm ci --omit=dev
+
+# Production stage
+FROM node:lts-slim AS production
+WORKDIR /usr/src/app
+ENV NODE_ENV=production
+
+RUN corepack enable
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/server/package.json ./apps/server/package.json
+COPY apps/ui/package.json ./apps/ui/package.json
+
+RUN pnpm install --prod --frozen-lockfile
+
+COPY --from=build /usr/src/app/apps/server/dist ./apps/server/dist
+COPY --from=build /usr/src/app/apps/ui/build ./apps/ui/build
+COPY --from=migrations /usr/src/app/db-migrations/node_modules ./db-migrations/node_modules
+COPY apps/server/drizzle ./db-migrations/drizzle
+COPY docker/package.json docker/drizzle.config.js docker/start.sh ./db-migrations/
+
+RUN chmod +x ./db-migrations/start.sh && chown -R node:node /usr/src/app
+
+USER node
 
 EXPOSE 3000
 
-RUN npm install && chmod +x start.sh
-
-CMD ["sh", "start.sh"]
+CMD ["/bin/sh", "/usr/src/app/db-migrations/start.sh"]

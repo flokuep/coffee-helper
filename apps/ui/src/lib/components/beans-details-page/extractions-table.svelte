@@ -12,16 +12,34 @@
 </script>
 
 {#if extractions.length > 0}
-	<h1 class="mt-5 mb-2 border-b-1 border-yellow-600">{t('extractions.previous')}</h1>
+	<h2 class="mt-5 mb-2 border-b-1 border-yellow-600">{t('extractions.previous')}</h2>
 	<table class="mx-2 w-full table-fixed border-separate border-spacing-y-2 text-sm">
 		<thead>
 			<tr>
-				<th><Settings strokeWidth={1} /></th>
-				<th><Scale strokeWidth={1} /></th>
-				<th><Watch strokeWidth={1} /></th>
-				<th><Coffee strokeWidth={1} /></th>
-				<th><Droplets strokeWidth={1} /></th>
-				<th><MessageCircleQuestion strokeWidth={1} /> </th>
+				<th>
+					<Settings strokeWidth={1} aria-hidden="true" />
+					<span class="sr-only">{t('extractions.grind')}</span>
+				</th>
+				<th>
+					<Scale strokeWidth={1} aria-hidden="true" />
+					<span class="sr-only">{t('extractions.in')}</span>
+				</th>
+				<th>
+					<Watch strokeWidth={1} aria-hidden="true" />
+					<span class="sr-only">{t('extractions.time')}</span>
+				</th>
+				<th>
+					<Coffee strokeWidth={1} aria-hidden="true" />
+					<span class="sr-only">{t('extractions.out')}</span>
+				</th>
+				<th>
+					<Droplets strokeWidth={1} aria-hidden="true" />
+					<span class="sr-only">{t('extractions.flow')}</span>
+				</th>
+				<th>
+					<MessageCircleQuestion strokeWidth={1} aria-hidden="true" />
+					<span class="sr-only">{t('extractions.profile')}</span>
+				</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -30,5 +48,4 @@
 			{/each}
 		</tbody>
 	</table>
-	<ul class="pt-2"></ul>
 {/if}

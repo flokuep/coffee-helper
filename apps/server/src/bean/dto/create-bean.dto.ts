@@ -9,7 +9,6 @@ export class CreateBeanDto {
   @IsString()
   manufacturer: string;
 
-  @IsNotEmpty()
   @IsBoolean()
   decaf: boolean;
 

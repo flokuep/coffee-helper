@@ -8,7 +8,7 @@
 </script>
 
 <div
-	class="bg-stone-5 col-span-2 my-2 flex items-center justify-center rounded-xl border-1 border-red-300 bg-red-50 p-5 md:col-start-2 md:p-5 dark:border-red-700 dark:bg-red-600 dark:text-red-100"
+	class="col-span-2 my-2 flex items-center justify-center rounded-xl border-1 border-red-300 bg-red-50 p-5 md:col-start-2 md:p-5 dark:border-red-700 dark:bg-red-600 dark:text-red-100"
 >
 	{@render children?.()}
 </div>

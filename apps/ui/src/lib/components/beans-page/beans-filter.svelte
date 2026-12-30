@@ -3,11 +3,11 @@
 	import Chip from '../generic/chip.svelte';
 
 	interface Props {
-		value: string | undefined;
+		value: string;
 		decaf: boolean;
 	}
 
-	let { value = $bindable(undefined), decaf = $bindable(false) }: Props = $props();
+	let { value = $bindable(''), decaf = $bindable(false) }: Props = $props();
 </script>
 
 <div class="my-2 flex">

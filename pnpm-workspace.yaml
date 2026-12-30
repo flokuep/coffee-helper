@@ -2,11 +2,6 @@ packages:
   - packages/*
   - apps/*
 
-ignoredBuiltDependencies:
-  - '@scarf/scarf'
-  - '@tailwindcss/oxide'
-  - unrs-resolver
-
 onlyBuiltDependencies:
   - '@nestjs/core'
   - esbuild
@@ -14,6 +9,6 @@ onlyBuiltDependencies:
 minimumReleaseAge: 0
 
 allowBuilds:
-  '@scarf/scarf': true
+  '@scarf/scarf': false
   esbuild: true
-  unrs-resolver: true
+  unrs-resolver: false

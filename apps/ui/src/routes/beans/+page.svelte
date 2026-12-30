@@ -16,14 +16,16 @@
 	let filterDecaf = $state(false);
 
 	function filter(bean: Bean) {
+		const query = filterValue.trim().toLowerCase();
 		const textMatch =
-			bean.name.toLowerCase().includes(filterValue.toLowerCase()) ||
-			bean.manufacturer.toLowerCase().includes(filterValue.toLowerCase()) ||
-			bean.profile?.toLowerCase().includes(filterValue.toLowerCase());
+			!query ||
+			bean.name?.toLowerCase().includes(query) ||
+			bean.manufacturer?.toLowerCase().includes(query) ||
+			bean.profile?.toLowerCase().includes(query);
 
-		const decafMatch = !filterDecaf || (filterDecaf && bean.decaf);
+		const decafMatch = !filterDecaf || bean.decaf;
 
-		return textMatch && decafMatch;
+		return Boolean(textMatch) && decafMatch;
 	}
 
 	const currentBeans = $derived(data.beans.slice(0, 4).filter(filter));
@@ -38,12 +40,14 @@
 		></AppShellHeader>
 	{/snippet}
 	<BeansFilter bind:value={filterValue} bind:decaf={filterDecaf} />
-	<h1 class="mt-7 border-b-1 border-yellow-600">{t('beans.currentBeans')}</h1>
-	<BeansList beans={currentBeans} />
-	{#if data.beans.length > 5}
-		<h1 class="mt-10 border-b-1 border-yellow-600">
+	{#if currentBeans.length > 0 || otherBeans.length === 0}
+		<h2 class="mt-7 border-b-1 border-yellow-600">{t('beans.currentBeans')}</h2>
+		<BeansList beans={currentBeans} />
+	{/if}
+	{#if otherBeans.length > 0}
+		<h2 class="mt-10 border-b-1 border-yellow-600">
 			{t('beans.moreBeans')}
-		</h1>
+		</h2>
 		<BeansList beans={otherBeans} />
 	{/if}
 </AppShell>

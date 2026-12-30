@@ -1,4 +1,19 @@
-import { IsNumber, IsOptional, IsPositive, IsString } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsIn,
+  IsNumber,
+  IsOptional,
+  IsPositive,
+  IsString,
+} from 'class-validator';
+import {
+  extractionFlow,
+  extractionProfile,
+} from '../../database/database-schema';
+
+export type ExtractionProfileValue =
+  (typeof extractionProfile.enumValues)[number];
+export type ExtractionFlowValue = (typeof extractionFlow.enumValues)[number];
 
 export class CreateExtractionDto {
   @IsOptional()
@@ -12,6 +27,7 @@ export class CreateExtractionDto {
   out?: number;
 
   @IsOptional()
+  @IsNumber()
   @IsPositive()
   time?: number;
 
@@ -19,11 +35,15 @@ export class CreateExtractionDto {
   @IsNumber()
   grind?: number;
 
+  @ApiPropertyOptional({ enum: extractionProfile.enumValues })
   @IsOptional()
-  profile?: string;
+  @IsIn(extractionProfile.enumValues)
+  profile?: ExtractionProfileValue;
 
+  @ApiPropertyOptional({ enum: extractionFlow.enumValues })
   @IsOptional()
-  flow?: string;
+  @IsIn(extractionFlow.enumValues)
+  flow?: ExtractionFlowValue;
 
   @IsOptional()
   @IsString()

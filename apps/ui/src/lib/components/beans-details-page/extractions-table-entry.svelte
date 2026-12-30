@@ -7,13 +7,18 @@
 	}
 
 	let { extraction }: Props = $props();
+
+	function formatEnumLabel(prefix: string, value: string | undefined): string {
+		if (!value) return '–';
+		return t(`${prefix}.${value.replaceAll(' ', '_')}`);
+	}
 </script>
 
 <tr>
-	<td>{extraction.grind}</td>
-	<td>{extraction.in}g</td>
-	<td>{extraction.time}s</td>
-	<td>{extraction.out}g</td>
-	<td>{t(`extractions.flowValues.${extraction.flow}`)}</td>
-	<td>{t(`extractions.profileValues.${extraction.profile}`)}</td>
+	<td>{extraction.grind ?? '–'}</td>
+	<td>{extraction.in != null ? `${extraction.in}g` : '–'}</td>
+	<td>{extraction.time != null ? `${extraction.time}s` : '–'}</td>
+	<td>{extraction.out != null ? `${extraction.out}g` : '–'}</td>
+	<td>{formatEnumLabel('extractions.flowValues', extraction.flow)}</td>
+	<td>{formatEnumLabel('extractions.profileValues', extraction.profile)}</td>
 </tr>
