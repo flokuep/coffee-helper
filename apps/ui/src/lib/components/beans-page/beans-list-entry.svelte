@@ -15,47 +15,50 @@
 </script>
 
 <li
-	class="my-2 rounded-xl border-1 border-stone-300 bg-stone-50 p-5 dark:border-stone-700 dark:bg-stone-900"
+	class="rounded-2xl border border-[#e7e2da] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_12px_rgba(28,25,23,0.04)] transition duration-150 hover:-translate-y-px hover:border-amber-700/45 hover:shadow-[0_2px_6px_rgba(28,25,23,0.06),0_10px_22px_rgba(28,25,23,0.06)] dark:border-[#2b2623] dark:bg-[#1a1715] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_6px_18px_rgba(0,0,0,0.22)] dark:hover:border-amber-600/45 dark:hover:shadow-[0_2px_8px_rgba(0,0,0,0.45),0_12px_28px_rgba(0,0,0,0.32)]"
 >
-	<a href={resolve('/beans/[id=id]', { id: String(bean.id) })}>
-		<div class="flex flex-row items-center">
-			{bean.name}, {bean.manufacturer}
+	<a class="block px-4 py-4" href={resolve('/beans/[id=id]', { id: String(bean.id) })}>
+		<div class="flex flex-row items-center gap-1 text-[15px] tracking-tight">
+			<span class="font-semibold">{bean.name},</span>
+			<span class="font-normal text-[#675e56] dark:text-[#a69d95]">{bean.manufacturer}</span>
 			{#if bean.decaf === true}
-				<BeanOff size={15} strokeWidth={1} class="ms-2" />
+				<BeanOff size={15} strokeWidth={1.6} class="ms-1 text-[#675e56] dark:text-[#a69d95]" />
 			{/if}
 		</div>
 		{#if extraction}
-			<div class="flex flex-row items-center">
+			<div
+				class="mt-2.5 flex flex-row flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[13px] text-[#675e56] tabular-nums dark:text-[#a69d95]"
+			>
 				{#if extraction.flow !== 'perfect' || extraction.profile !== 'perfect'}
-					<ShieldAlert
-						size={20}
-						strokeWidth={2}
-						fill="oklch(80.8% 0.114 19.571)"
-						class="me-4"
-						aria-hidden="true"
-					/>
+					<span
+						class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/15 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400"
+					>
+						<ShieldAlert size={15} strokeWidth={1.9} aria-hidden="true" />
+					</span>
 				{/if}
 				{#if extraction.in != null}
-					<Scale size={20} strokeWidth={1} class="me-1" aria-hidden="true" />{extraction.in}g
+					<span class="inline-flex items-center gap-1">
+						<Scale size={16} strokeWidth={1.5} aria-hidden="true" />
+						<span class="text-[#1c1917] dark:text-[#f0ece7]">{extraction.in}g</span>
+					</span>
 				{/if}
 				{#if extraction.grind != null}
-					<Settings
-						size={20}
-						strokeWidth={1}
-						class="ms-4 me-1"
-						aria-hidden="true"
-					/>{extraction.grind}
+					<span class="inline-flex items-center gap-1">
+						<Settings size={16} strokeWidth={1.5} aria-hidden="true" />
+						<span class="text-[#1c1917] dark:text-[#f0ece7]">{extraction.grind}</span>
+					</span>
 				{/if}
 				{#if extraction.out != null}
-					<Coffee size={20} strokeWidth={1} class="ms-4 me-1" aria-hidden="true" />{extraction.out}g
+					<span class="inline-flex items-center gap-1">
+						<Coffee size={16} strokeWidth={1.5} aria-hidden="true" />
+						<span class="text-[#1c1917] dark:text-[#f0ece7]">{extraction.out}g</span>
+					</span>
 				{/if}
 				{#if extraction.time != null}
-					<Watch
-						size={20}
-						strokeWidth={1}
-						class="ms-3 me-0.5"
-						aria-hidden="true"
-					/>{extraction.time}s
+					<span class="inline-flex items-center gap-1">
+						<Watch size={16} strokeWidth={1.5} aria-hidden="true" />
+						<span class="text-[#1c1917] dark:text-[#f0ece7]">{extraction.time}s</span>
+					</span>
 				{/if}
 			</div>
 		{/if}

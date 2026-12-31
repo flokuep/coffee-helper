@@ -1,1 +1,15 @@
 @import 'tailwindcss';
+
+@layer base {
+	body {
+		background-color: #f8f6f3;
+		color: #1c1917;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		body {
+			background-color: #110f0e;
+			color: #f0ece7;
+		}
+	}
+}

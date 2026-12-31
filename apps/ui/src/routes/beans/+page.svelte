@@ -41,11 +41,17 @@
 	{/snippet}
 	<BeansFilter bind:value={filterValue} bind:decaf={filterDecaf} />
 	{#if currentBeans.length > 0 || otherBeans.length === 0}
-		<h2 class="mt-7 border-b-1 border-yellow-600">{t('beans.currentBeans')}</h2>
+		<h2
+			class="mt-6 border-b border-[#e7e2da] pb-1.5 text-sm font-medium text-[#675e56] dark:border-[#292420] dark:text-[#a69d95]"
+		>
+			{t('beans.currentBeans')}
+		</h2>
 		<BeansList beans={currentBeans} />
 	{/if}
 	{#if otherBeans.length > 0}
-		<h2 class="mt-10 border-b-1 border-yellow-600">
+		<h2
+			class="mt-8 border-b border-[#e7e2da] pb-1.5 text-sm font-medium text-[#675e56] dark:border-[#292420] dark:text-[#a69d95]"
+		>
 			{t('beans.moreBeans')}
 		</h2>
 		<BeansList beans={otherBeans} />
