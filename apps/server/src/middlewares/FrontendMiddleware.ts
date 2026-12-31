@@ -69,10 +69,11 @@ export class FrontendMiddleware implements NestMiddleware {
     const ext = path.extname(requestPath).toLowerCase();
     if (ext && ALLOWED_EXTENSIONS.has(ext)) {
       const filePath = this.resolvePath(requestPath);
-      if (!filePath) {
+      const allowedRoot = this.buildDir + path.sep;
+      if (!filePath || !filePath.startsWith(allowedRoot)) {
         return res.status(403).send('Forbidden');
       }
-      return res.sendFile(filePath, (err) => {
+      return res.sendFile(filePath, { dotfiles: 'deny' }, (err) => {
         if (err && !res.headersSent) {
           res.status(404).send('Not Found');
         }
@@ -80,10 +81,7 @@ export class FrontendMiddleware implements NestMiddleware {
     }
 
     try {
-      const indexPath = this.resolvePath('index.html');
-      if (!indexPath) {
-        return res.status(403).send('Forbidden');
-      }
+      const indexPath = path.join(this.buildDir, 'index.html');
       const html = await readFile(indexPath, 'utf-8');
       res.type('text/html').header('Cache-Control', 'no-store').send(html);
     } catch {

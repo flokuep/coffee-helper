@@ -1,35 +1,33 @@
 # Build stage
-FROM node:lts-slim AS build
+FROM node:22-slim AS build
 WORKDIR /usr/src/app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/server/package.json ./apps/server/package.json
 COPY apps/ui/package.json ./apps/ui/package.json
 
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install -g pnpm@12 && pnpm install --frozen-lockfile
 
 COPY apps ./apps
 RUN pnpm build
 
 # Migration dependencies stage
-FROM node:lts-slim AS migrations
+FROM node:22-slim AS migrations
 WORKDIR /usr/src/app/db-migrations
 
 COPY docker/package.json docker/package-lock.json ./
 RUN npm ci --omit=dev
 
 # Production stage
-FROM node:lts-slim AS production
+FROM node:22-slim AS production
 WORKDIR /usr/src/app
 ENV NODE_ENV=production
-
-RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/server/package.json ./apps/server/package.json
 COPY apps/ui/package.json ./apps/ui/package.json
 
-RUN pnpm install --prod --frozen-lockfile
+RUN npm install -g pnpm@12 && pnpm install --prod --frozen-lockfile
 
 COPY --from=build /usr/src/app/apps/server/dist ./apps/server/dist
 COPY --from=build /usr/src/app/apps/ui/build ./apps/ui/build
