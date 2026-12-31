@@ -17,11 +17,11 @@
 		<title>CoffeeHelper</title>
 	{/if}
 </svelte:head>
-<div class="flex flex-col overflow-hidden">
+<div class="flex flex-col overflow-hidden px-4 pt-3 pb-6 sm:px-5">
 	{#if header}
 		{@render header()}
 	{/if}
-	<div class="px-5 pt-3">
+	<div class="pt-4">
 		{@render children()}
 	</div>
 </div>

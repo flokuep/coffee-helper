@@ -14,9 +14,16 @@
 	const { title, action }: Props = $props();
 </script>
 
-<header class="flex flex-row border-b-2 border-yellow-600 px-5 pb-2">
-	<a href={resolve('/beans')} aria-label="Start" class="me-2"><Coffee></Coffee></a>
-	<h1 class="grow text-xl font-medium">{title}</h1>
+<header
+	class="flex flex-row items-center gap-2.5 border-b border-amber-700/45 px-0.5 pb-3 dark:border-amber-600/45"
+>
+	<a
+		href={resolve('/beans')}
+		aria-label="Start"
+		class="shrink-0 text-amber-700 transition-opacity hover:opacity-80 dark:text-amber-500"
+		><Coffee size={22} strokeWidth={1.7} /></a
+	>
+	<h1 class="grow truncate text-xl font-semibold tracking-tight">{title}</h1>
 	{#if action}
 		<Button type="link" description={action.label} label={action.label} href={action.href}></Button>
 	{/if}

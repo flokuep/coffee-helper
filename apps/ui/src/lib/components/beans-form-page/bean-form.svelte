@@ -5,7 +5,6 @@
 		type Bean
 	} from '../../../generated/fetch-client';
 	import Button from '../generic/button.svelte';
-	import Hint from '../generic/hint.svelte';
 	import InputTextual from '../generic/input-textual.svelte';
 	import { t } from '#lib/utils/i18n';
 	import { goto } from '$app/navigation';
@@ -60,10 +59,13 @@
 	}
 </script>
 
-<form onsubmit={onSave}>
+<form onsubmit={onSave} class="space-y-1">
 	{#if errorMessage}
-		<div class="mb-5">
-			<Hint>{errorMessage}</Hint>
+		<div
+			role="alert"
+			class="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-center text-sm font-medium text-rose-800 shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-200"
+		>
+			{errorMessage}
 		</div>
 	{/if}
 	<InputTextual label={t('beans.bean')} bind:value={name} required></InputTextual>

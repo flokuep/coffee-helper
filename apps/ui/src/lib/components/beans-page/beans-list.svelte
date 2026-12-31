@@ -9,7 +9,7 @@
 	let { beans }: Props = $props();
 </script>
 
-<ul class="pt-4">
+<ul class="space-y-3 pt-3">
 	{#each beans as bean (bean.id)}
 		<BeansListEntry {bean} />
 	{/each}

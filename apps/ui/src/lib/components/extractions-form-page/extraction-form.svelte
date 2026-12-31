@@ -78,17 +78,21 @@
 	}
 </script>
 
-<form onsubmit={onSave}>
+<form onsubmit={onSave} class="space-y-1">
 	{#if errorMessage}
-		<div class="mb-5">
-			<Hint>{errorMessage}</Hint>
+		<div
+			role="alert"
+			class="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-center text-sm font-medium text-rose-800 shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-200"
+		>
+			{errorMessage}
 		</div>
 	{/if}
 	{#if lastExtraction?.nextExtractionHint}
-		<Hint>
-			{lastExtraction.nextExtractionHint}
-		</Hint>
-		<div class="col-span-2 my-4 border-b-1 border-yellow-600 md:col-start-2"></div>
+		<div class="mb-5">
+			<Hint>
+				{lastExtraction.nextExtractionHint}
+			</Hint>
+		</div>
 	{/if}
 	<InputNumeric
 		label={t('extractions.grind')}
