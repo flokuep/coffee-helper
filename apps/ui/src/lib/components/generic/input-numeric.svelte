@@ -6,10 +6,19 @@
 		min?: number | undefined;
 		max?: number | undefined;
 		placeholder?: string | undefined;
+		required?: boolean;
 	}
 
-	let { label, step, min, max, placeholder, value = $bindable(undefined) }: Props = $props();
-	let id = $derived(label.toLowerCase().replaceAll(' ', '-'));
+	let {
+		label,
+		step,
+		min,
+		max,
+		placeholder,
+		required = false,
+		value = $bindable(undefined)
+	}: Props = $props();
+	const id = $props.id();
 </script>
 
 <div class="mb-5 flex flex-col">
@@ -22,6 +31,7 @@
 		{min}
 		{max}
 		{placeholder}
+		{required}
 		bind:value
 	/>
 </div>

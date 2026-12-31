@@ -4,10 +4,17 @@
 		value: string | undefined;
 		type?: string;
 		placeholder?: string | undefined;
+		required?: boolean;
 	}
 
-	let { label, type = 'text', value = $bindable(undefined), placeholder }: Props = $props();
-	let id = $derived(label.toLowerCase().replaceAll(' ', '-'));
+	let {
+		label,
+		type = 'text',
+		value = $bindable(undefined),
+		placeholder,
+		required = false
+	}: Props = $props();
+	const id = $props.id();
 </script>
 
 <div class="mb-5 flex flex-col">
@@ -17,6 +24,7 @@
 		{id}
 		{type}
 		{placeholder}
+		{required}
 		bind:value
 	/>
 </div>

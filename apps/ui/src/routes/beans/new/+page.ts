@@ -1,12 +1,9 @@
-import { beanControllerFindAll } from '../../../generated/fetch-client.js';
 import type { PageLoad } from './$types';
 
-export const load = (async () => {
-	const beans = await beanControllerFindAll();
+export const load = (() => {
 	return {
-		beans,
 		meta: {
-			title: 'Kaffeebohnen'
+			title: 'Neue Bohne anlegen'
 		}
 	};
 }) satisfies PageLoad;

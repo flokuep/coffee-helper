@@ -1,21 +1,49 @@
 services:
   coffee-helper:
     image: ghcr.io/flokuep/coffee-helper:main
+    restart: unless-stopped
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      PORT: 3000
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-coffee-helper}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:-coffee-helper}
+      POSTGRES_SSL: ${POSTGRES_SSL:-false}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      GROUP_TOKEN: ${GROUP_TOKEN:-}
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     networks:
       - default
 
   postgres:
     image: postgres:17
+    restart: unless-stopped
     environment:
-      POSTGRES_PASSWORD: 'some-random-password'
-      POSTGRES_USER: 'coffee-helper'
-      POSTGRES_DB: 'coffee-helper'
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_USER: ${POSTGRES_USER:-coffee-helper}
+      POSTGRES_DB: ${POSTGRES_DB:-coffee-helper}
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${POSTGRES_USER:-coffee-helper} -d ${POSTGRES_DB:-coffee-helper}',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     volumes:
-      - /opt/docker/coffee-helper/db:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - default
+
+volumes:
+  postgres_data:
 
 networks:
   default:

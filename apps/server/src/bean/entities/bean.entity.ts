@@ -1,4 +1,4 @@
-import { Extraction } from 'src/extraction/entities/extraction.entity';
+import { Extraction } from '../../extraction/entities/extraction.entity';
 
 export class Bean {
   id: number;

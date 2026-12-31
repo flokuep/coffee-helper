@@ -3,6 +3,7 @@
 	"new": "Neu",
 	"save": "Speichern",
 	"saveForm": "Speichert das Formular",
+	"saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
 	"bool": {
 		"true": "Ja",
 		"false": "Nein"

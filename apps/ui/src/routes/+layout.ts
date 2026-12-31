@@ -3,7 +3,7 @@ import { loadTranslations } from '#lib/utils/i18n';
 export const ssr = false;
 export const csr = true;
 
-export const load = async ({ fetch }) => {
+export const load = async () => {
 	let error;
 	try {
 		await loadTranslations('de'); // keep this just before the `return`

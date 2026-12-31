@@ -8,6 +8,8 @@
     "start:server": "pnpm --filter server start:dev",
     "start": "pnpm run start:ui & pnpm run start:server",
     "build": "pnpm recursive run build",
+    "lint": "pnpm recursive run lint",
+    "check": "pnpm --filter ui check",
     "test": "pnpm recursive run test"
   },
   "keywords": [],

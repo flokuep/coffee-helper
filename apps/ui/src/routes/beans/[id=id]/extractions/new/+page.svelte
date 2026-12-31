@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import ExtractionForm from '#lib/components/extraxctions-form-page/extraction-form.svelte';
+	import { onDestroy } from 'svelte';
+	import ExtractionForm from '#lib/components/extractions-form-page/extraction-form.svelte';
 	import AppShellHeader from '#lib/components/generic/app-shell-header.svelte';
 	import AppShell from '#lib/components/generic/app-shell.svelte';
 	import { t } from '#lib/utils/i18n';
@@ -22,9 +23,13 @@
 	});
 
 	// Remove screen lock when leaving the page
-	beforeNavigate(async ({ shallow, type }) => {
+	beforeNavigate(({ shallow, type }) => {
 		if (shallow && type === 'goto') return;
 
+		screenLock = releaseScreenLock(screenLock);
+	});
+
+	onDestroy(() => {
 		screenLock = releaseScreenLock(screenLock);
 	});
 </script>

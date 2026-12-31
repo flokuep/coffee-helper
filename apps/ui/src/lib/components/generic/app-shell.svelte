@@ -21,7 +21,7 @@
 	{#if header}
 		{@render header()}
 	{/if}
-	<div role="main" class="px-5 pt-3">
+	<div class="px-5 pt-3">
 		{@render children()}
 	</div>
 </div>

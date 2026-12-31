@@ -5,9 +5,11 @@
 		type Bean
 	} from '../../../generated/fetch-client';
 	import Button from '../generic/button.svelte';
+	import Hint from '../generic/hint.svelte';
 	import InputTextual from '../generic/input-textual.svelte';
 	import { t } from '#lib/utils/i18n';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import InputRadio from '../generic/input-radio.svelte';
 
 	interface Props {
@@ -18,28 +20,54 @@
 
 	let name = $derived(bean ? bean.name : '');
 	let manufacturer = $derived(bean ? bean.manufacturer : '');
-	let profile = $derived(bean && bean.profile ? bean.profile : '');
-	let notes = $derived(bean && bean.notes ? bean.notes : '');
-	let decaf = $derived(bean && bean.decaf ? 'true' : 'false');
+	let profile = $derived(bean?.profile ?? '');
+	let notes = $derived(bean?.notes ?? '');
+	let decaf = $derived(bean?.decaf ? 'true' : 'false');
+	let isSubmitting = $state(false);
+	let errorMessage = $state<string | undefined>(undefined);
 
-	async function onSave() {
-		if (bean) {
-			await beanControllerUpdate({
-				id: bean.id,
-				updateBeanDto: { name, manufacturer, profile, notes, decaf: decaf === 'true' }
-			});
-		} else {
-			await beanControllerCreate({
-				createBeanDto: { name, manufacturer, profile, notes, decaf: decaf === 'true' }
-			});
+	async function onSave(event: SubmitEvent) {
+		event.preventDefault();
+		errorMessage = undefined;
+		isSubmitting = true;
+
+		try {
+			const payload = {
+				name,
+				manufacturer,
+				profile,
+				notes,
+				decaf: decaf === 'true'
+			};
+
+			if (bean) {
+				await beanControllerUpdate({
+					id: bean.id,
+					updateBeanDto: payload
+				});
+			} else {
+				await beanControllerCreate({
+					createBeanDto: payload
+				});
+			}
+			await goto(resolve('/beans'), { invalidateAll: true });
+		} catch (error) {
+			console.error('Failed to save bean:', error);
+			errorMessage = t('generic.saveError');
+		} finally {
+			isSubmitting = false;
 		}
-		goto('/beans');
 	}
 </script>
 
 <form onsubmit={onSave}>
-	<InputTextual label={t('beans.bean')} bind:value={name}></InputTextual>
-	<InputTextual label={t('beans.manufacturer')} bind:value={manufacturer}></InputTextual>
+	{#if errorMessage}
+		<div class="mb-5">
+			<Hint>{errorMessage}</Hint>
+		</div>
+	{/if}
+	<InputTextual label={t('beans.bean')} bind:value={name} required></InputTextual>
+	<InputTextual label={t('beans.manufacturer')} bind:value={manufacturer} required></InputTextual>
 	<InputTextual label={t('beans.profile')} bind:value={profile}></InputTextual>
 	<InputRadio
 		translationPrefix="generic.bool"
@@ -48,5 +76,10 @@
 		bind:value={decaf}
 	></InputRadio>
 	<InputTextual label={t('beans.notes')} bind:value={notes}></InputTextual>
-	<Button type="submit" description={t('generic.saveForm')} label={t('generic.save')}></Button>
+	<Button
+		type="submit"
+		disabled={isSubmitting}
+		description={t('generic.saveForm')}
+		label={t('generic.save')}
+	></Button>
 </form>

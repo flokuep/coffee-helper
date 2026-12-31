@@ -3,20 +3,21 @@ export async function setScreenLock(): Promise<WakeLockSentinel | null | undefin
 		try {
 			return await navigator.wakeLock.request('screen');
 		} catch (error) {
-			console.log(`Cannot lock screen: ${error}`);
+			console.warn('Cannot lock screen:', error);
 		}
-		return undefined;
 	}
+	return undefined;
 }
 
 export function releaseScreenLock(screenLock: WakeLockSentinel | null | undefined): undefined {
-	if (screenLock) {
-		screenLock.release().then(() => {
-			return undefined;
+	if (screenLock && !screenLock.released) {
+		screenLock.release().catch((error) => {
+			console.warn('Cannot release screen lock:', error);
 		});
 	}
+	return undefined;
 }
 
 function isScreenLockSupported(): boolean {
-	return 'wakeLock' in navigator;
+	return typeof navigator !== 'undefined' && 'wakeLock' in navigator;
 }

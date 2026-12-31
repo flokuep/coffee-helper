@@ -1,7 +1,7 @@
-// @ts-nocheck
 import { relations } from 'drizzle-orm';
 import {
   serial,
+  integer,
   text,
   pgTable,
   timestamp,
@@ -17,12 +17,13 @@ export const beans = pgTable('beans', {
   profile: text(),
   notes: text(),
   decaf: boolean().default(false),
-  groupId: serial().references(() => groups.id),
+  groupId: integer()
+    .notNull()
+    .references(() => groups.id),
   createdAt: timestamp().notNull().defaultNow(),
   updatedAt: timestamp()
     .notNull()
     .defaultNow()
-    //TODO Date is in wrong timezone
     .$onUpdate(() => new Date()),
 });
 
@@ -51,7 +52,9 @@ export const extractionFlow = pgEnum('extraction_flow', [
 
 export const extractions = pgTable('extractions', {
   id: serial().primaryKey(),
-  beanId: serial().references(() => beans.id),
+  beanId: integer()
+    .notNull()
+    .references(() => beans.id, { onDelete: 'cascade' }),
   grind: real(),
   in: real(),
   out: real(),

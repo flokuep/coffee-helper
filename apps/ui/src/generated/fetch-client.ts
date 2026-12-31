@@ -12,13 +12,15 @@ export const defaults: Oazapfts.Defaults<Oazapfts.CustomHeaders> = {
 };
 const oazapfts = Oazapfts.runtime(defaults);
 export const servers = {};
+export type ExtractionProfile = 'very sour' | 'sour' | 'perfect' | 'bitter' | 'very bitter';
+export type ExtractionFlow = 'very slow' | 'slow' | 'perfect' | 'fast' | 'very fast';
 export type CreateExtractionDto = {
 	in?: number;
 	out?: number;
 	time?: number;
 	grind?: number;
-	profile?: string;
-	flow?: string;
+	profile?: ExtractionProfile;
+	flow?: ExtractionFlow;
 	nextExtractionHint?: string;
 	barista?: string;
 };
@@ -28,22 +30,13 @@ export type Extraction = {
 	out?: number;
 	grind?: number;
 	time?: number;
-	profile?: string;
-	flow?: string;
+	profile?: ExtractionProfile;
+	flow?: ExtractionFlow;
 	nextExtractionHint?: string;
 	barista?: string;
 	createdAt: string;
 };
-export type UpdateExtractionDto = {
-	in?: number;
-	out?: number;
-	time?: number;
-	grind?: number;
-	profile?: string;
-	flow?: string;
-	nextExtractionHint?: string;
-	barista?: string;
-};
+export type UpdateExtractionDto = Partial<CreateExtractionDto>;
 export type CreateBeanDto = {
 	name: string;
 	manufacturer: string;
@@ -62,8 +55,8 @@ export type Bean = {
 	createdAt: string;
 	updatedAt: string;
 };
-export type UpdateBeanDto = {};
-export type UpdateBeanResponseDto = {};
+export type UpdateBeanDto = Partial<CreateBeanDto>;
+export type UpdateBeanResponseDto = Omit<Bean, 'extractions'>;
 export type CreateGroupDto = {
 	name: string;
 	token: string;
@@ -75,7 +68,8 @@ export type Group = {
 	createdAt: string;
 	updatedAt: string;
 };
-export type UpdateGroupDto = {};
+export type GroupResponseDto = Omit<Group, 'token'>;
+export type UpdateGroupDto = Omit<CreateGroupDto, 'token'>;
 export function appControllerLogin(opts?: Oazapfts.RequestOpts) {
 	return oazapfts.ok(
 		oazapfts.fetchText('/auth/login', {

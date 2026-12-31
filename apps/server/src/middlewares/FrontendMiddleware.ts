@@ -1,37 +1,91 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
-import { readFileSync } from 'fs';
+import { readFile } from 'fs/promises';
 import * as path from 'path';
+
+const ALLOWED_EXTENSIONS = new Set([
+  '.js',
+  '.ico',
+  '.css',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.woff2',
+  '.woff',
+  '.ttf',
+  '.svg',
+  '.json',
+]);
 
 @Injectable()
 export class FrontendMiddleware implements NestMiddleware {
-  allowedExt = [
-    '.js',
-    '.ico',
-    '.css',
-    '.png',
-    '.jpg',
-    '.woff2',
-    '.woff',
-    '.ttf',
-    '.svg',
-    '.json',
-  ];
+  private readonly buildDir: string;
 
-  resolvePath(file: string) {
-    return path.resolve(`../../../ui/build/${file}`);
+  constructor() {
+    const baseDir =
+      typeof __dirname !== 'undefined'
+        ? path.resolve(__dirname, '../../../../ui/build')
+        : path.resolve(process.cwd(), '../ui/build');
+    this.buildDir = baseDir;
   }
 
-  use(req: Request, res: Response, next: NextFunction) {
-    if (req.baseUrl.startsWith('/api')) {
-      next();
-    } else if (
-      this.allowedExt.filter((ext) => req.baseUrl.indexOf(ext) > 0).length > 0
+  resolvePath(requestPath: string): string | null {
+    let decodedPath: string;
+    try {
+      decodedPath = decodeURIComponent(requestPath);
+    } catch {
+      return null;
+    }
+
+    if (decodedPath.includes('\0')) {
+      return null;
+    }
+
+    const relativePath = decodedPath.replace(/^\/+/, '');
+    const resolvedPath = path.resolve(this.buildDir, relativePath);
+
+    if (
+      resolvedPath !== this.buildDir &&
+      !resolvedPath.startsWith(this.buildDir + path.sep)
     ) {
-      res.sendFile(this.resolvePath(req.baseUrl));
-    } else {
-      const html = readFileSync(this.resolvePath('index.html')).toString();
+      return null;
+    }
+
+    return resolvedPath;
+  }
+
+  async use(req: Request, res: Response, next: NextFunction) {
+    const requestPath = req.path || req.baseUrl || '/';
+
+    if (
+      requestPath === '/api' ||
+      requestPath.startsWith('/api/') ||
+      requestPath.startsWith('/auth/')
+    ) {
+      return next();
+    }
+
+    const ext = path.extname(requestPath).toLowerCase();
+    if (ext && ALLOWED_EXTENSIONS.has(ext)) {
+      const filePath = this.resolvePath(requestPath);
+      const allowedRoot = this.buildDir + path.sep;
+      if (!filePath || !filePath.startsWith(allowedRoot)) {
+        return res.status(403).send('Forbidden');
+      }
+      return res.sendFile(filePath, { dotfiles: 'deny' }, (err) => {
+        if (err && !res.headersSent) {
+          res.status(404).send('Not Found');
+        }
+      });
+    }
+
+    try {
+      const indexPath = path.join(this.buildDir, 'index.html');
+      const html = await readFile(indexPath, 'utf-8');
       res.type('text/html').header('Cache-Control', 'no-store').send(html);
+    } catch {
+      next();
     }
   }
 }

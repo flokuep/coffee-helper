@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Group } from 'src/group/entities/group.entity';
-import { GroupService } from 'src/group/group.service';
+import { Group } from '../group/entities/group.entity';
+import { GroupService } from '../group/group.service';
 
 @Injectable()
 export class AuthService {
@@ -10,16 +10,13 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async validateGroup(token: string): Promise<Group> {
-    const group = await this.groupService.findOne(token);
-    if (group) {
-      return group;
-    }
-
-    return null;
+  async validateGroup(token: string): Promise<Group | null> {
+    const group = await this.groupService.findByToken(token);
+    return group ?? null;
   }
 
-  async login(group: Group) {
-    return { accessToken: this.jwtService.sign(group) };
+  async login(group: Pick<Group, 'id' | 'name'>) {
+    const payload = { sub: group.id, id: group.id, name: group.name };
+    return { accessToken: this.jwtService.sign(payload) };
   }
 }

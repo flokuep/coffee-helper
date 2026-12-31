@@ -2,19 +2,15 @@ import { extractionControllerFindAllForBean } from '../../../../../generated/fet
 import type { PageLoad } from './$types';
 
 export const load = (async ({ params }) => {
-	const beanId = Number.parseInt(params.id);
-	const extractions = await extractionControllerFindAllForBean({ beanId: beanId });
+	const beanId = Number.parseInt(params.id, 10);
+	const extractions = await extractionControllerFindAllForBean({ beanId });
 
 	const lastExtraction =
 		extractions.length === 0
 			? undefined
-			: extractions.reduce((prev, cur) => {
-					if (prev && prev.createdAt > cur.createdAt) {
-						return prev;
-					} else {
-						return cur;
-					}
-				});
+			: extractions.reduce((prev, cur) =>
+					Date.parse(prev.createdAt) >= Date.parse(cur.createdAt) ? prev : cur
+				);
 	return {
 		beanId,
 		lastExtraction,
