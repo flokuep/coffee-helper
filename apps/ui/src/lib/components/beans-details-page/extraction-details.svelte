@@ -50,9 +50,9 @@
 					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold"
-					>{extraction.in != null ? `${extraction.in}g` : '–'}</span
-				>
+				<span class="text-2xl font-semibold">
+					{extraction.in != null ? `${extraction.in}g` : '–'}
+				</span>
 			</div>
 
 			<div
@@ -64,9 +64,9 @@
 					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold"
-					>{extraction.time != null ? `${extraction.time}s` : '–'}</span
-				>
+				<span class="text-2xl font-semibold">
+					{extraction.time != null ? `${extraction.time}s` : '–'}
+				</span>
 			</div>
 
 			<div
@@ -78,9 +78,9 @@
 					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold"
-					>{extraction.out != null ? `${extraction.out}g` : '–'}</span
-				>
+				<span class="text-2xl font-semibold">
+					{extraction.out != null ? `${extraction.out}g` : '–'}
+				</span>
 			</div>
 
 			<div
@@ -92,9 +92,9 @@
 					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-lg font-medium"
-					>{formatEnumLabel('extractions.flowValues', extraction.flow)}</span
-				>
+				<span class="text-lg font-medium">
+					{formatEnumLabel('extractions.flowValues', extraction.flow)}
+				</span>
 			</div>
 
 			<div class="flex items-center justify-center gap-2.5 px-3 py-5">
@@ -104,9 +104,9 @@
 					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-lg font-medium"
-					>{formatEnumLabel('extractions.profileValues', extraction.profile)}</span
-				>
+				<span class="text-lg font-medium">
+					{formatEnumLabel('extractions.profileValues', extraction.profile)}
+				</span>
 			</div>
 		</div>
 	</div>
