@@ -24,8 +24,9 @@
 		{href}
 		aria-label={description}
 		class="shrink-0 rounded-full bg-amber-700/10 px-3.5 py-1.5 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-700/15 dark:bg-amber-600/15 dark:text-amber-400 dark:hover:bg-amber-600/25"
-		>{label}</a
 	>
+		{label}
+	</a>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button
@@ -33,6 +34,8 @@
 		{onclick}
 		{type}
 		{disabled}
-		aria-label={description}>{label}</button
+		aria-label={description}
 	>
+		{label}
+	</button>
 {/if}

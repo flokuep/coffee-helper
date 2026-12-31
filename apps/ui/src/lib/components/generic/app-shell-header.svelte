@@ -21,8 +21,9 @@
 		href={resolve('/beans')}
 		aria-label="Start"
 		class="shrink-0 text-amber-700 transition-opacity hover:opacity-80 dark:text-amber-500"
-		><Coffee size={22} strokeWidth={1.7} /></a
 	>
+		<Coffee size={22} strokeWidth={1.7} />
+	</a>
 	<h1 class="grow truncate text-xl font-semibold tracking-tight">{title}</h1>
 	{#if action}
 		<Button type="link" description={action.label} label={action.label} href={action.href}></Button>

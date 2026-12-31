@@ -35,7 +35,8 @@
 					<label
 						for={`${id}-${option.replaceAll(' ', '-')}`}
 						class="w-full cursor-pointer px-1 py-2.5 text-center text-xs font-medium text-[#675e56] transition peer-checked:bg-amber-700 peer-checked:text-amber-50 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600 peer-focus-visible:ring-inset hover:bg-stone-50 dark:text-[#a69d95] dark:peer-checked:bg-amber-600 dark:peer-checked:text-amber-50 dark:hover:bg-white/5"
-						>{t(translationKey(option))}
+					>
+						{t(translationKey(option))}
 					</label>
 				</div>
 			</li>
