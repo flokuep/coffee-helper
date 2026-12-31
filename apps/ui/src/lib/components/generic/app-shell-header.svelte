@@ -24,7 +24,7 @@
 	>
 		<Coffee size={22} strokeWidth={1.7} />
 	</a>
-	<h1 class="grow truncate text-xl font-semibold tracking-tight">{title}</h1>
+	<h1 class="min-w-0 grow truncate text-xl font-semibold tracking-tight">{title}</h1>
 	{#if action}
 		<Button type="link" description={action.label} label={action.label} href={action.href}></Button>
 	{/if}

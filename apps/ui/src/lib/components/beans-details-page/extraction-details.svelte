@@ -17,7 +17,7 @@
 	}
 </script>
 
-<div class="space-y-3">
+<div class="min-w-0 space-y-3">
 	<h2
 		class="border-b border-[#e7e2da] pb-1.5 text-sm font-medium text-[#675e56] dark:border-[#292420] dark:text-[#a69d95]"
 	>
@@ -30,81 +30,77 @@
 	>
 		<div class="grid grid-cols-2 tabular-nums">
 			<div
-				class="flex items-center justify-center gap-3 border-r border-b border-[#e7e2da] px-3 py-5 dark:border-[#292420]"
+				class="flex min-w-0 items-center justify-center gap-2 border-r border-b border-[#e7e2da] px-2 py-4 sm:gap-3 sm:px-3 sm:py-5 dark:border-[#292420]"
 			>
 				<Settings
-					size={36}
 					strokeWidth={1.5}
-					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
+					class="h-7 w-7 shrink-0 text-[#675e56] sm:h-9 sm:w-9 dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold">{extraction.grind ?? '–'}</span>
+				<span class="truncate text-xl font-semibold sm:text-2xl">{extraction.grind ?? '–'}</span>
 			</div>
 
 			<div
-				class="flex items-center justify-center gap-3 border-b border-[#e7e2da] px-3 py-5 dark:border-[#292420]"
+				class="flex min-w-0 items-center justify-center gap-2 border-b border-[#e7e2da] px-2 py-4 sm:gap-3 sm:px-3 sm:py-5 dark:border-[#292420]"
 			>
 				<Scale
-					size={36}
 					strokeWidth={1.5}
-					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
+					class="h-7 w-7 shrink-0 text-[#675e56] sm:h-9 sm:w-9 dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold">
+				<span class="truncate text-xl font-semibold sm:text-2xl">
 					{extraction.in != null ? `${extraction.in}g` : '–'}
 				</span>
 			</div>
 
 			<div
-				class="flex items-center justify-center gap-3 border-r border-b border-[#e7e2da] px-3 py-5 dark:border-[#292420]"
+				class="flex min-w-0 items-center justify-center gap-2 border-r border-b border-[#e7e2da] px-2 py-4 sm:gap-3 sm:px-3 sm:py-5 dark:border-[#292420]"
 			>
 				<Watch
-					size={36}
 					strokeWidth={1.5}
-					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
+					class="h-7 w-7 shrink-0 text-[#675e56] sm:h-9 sm:w-9 dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold">
+				<span class="truncate text-xl font-semibold sm:text-2xl">
 					{extraction.time != null ? `${extraction.time}s` : '–'}
 				</span>
 			</div>
 
 			<div
-				class="flex items-center justify-center gap-3 border-b border-[#e7e2da] px-3 py-5 dark:border-[#292420]"
+				class="flex min-w-0 items-center justify-center gap-2 border-b border-[#e7e2da] px-2 py-4 sm:gap-3 sm:px-3 sm:py-5 dark:border-[#292420]"
 			>
 				<Coffee
-					size={36}
 					strokeWidth={1.5}
-					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
+					class="h-7 w-7 shrink-0 text-[#675e56] sm:h-9 sm:w-9 dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-2xl font-semibold">
+				<span class="truncate text-xl font-semibold sm:text-2xl">
 					{extraction.out != null ? `${extraction.out}g` : '–'}
 				</span>
 			</div>
 
 			<div
-				class="flex items-center justify-center gap-2.5 border-r border-[#e7e2da] px-3 py-5 dark:border-[#292420]"
+				class="flex min-w-0 items-center justify-center gap-2 border-r border-[#e7e2da] px-2 py-4 sm:gap-2.5 sm:px-3 sm:py-5 dark:border-[#292420]"
 			>
 				<Droplets
-					size={34}
 					strokeWidth={1.5}
-					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
+					class="h-6 w-6 shrink-0 text-[#675e56] sm:h-8 sm:w-8 dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-lg font-medium">
+				<span class="text-center text-sm leading-tight font-medium break-words sm:text-lg">
 					{formatEnumLabel('extractions.flowValues', extraction.flow)}
 				</span>
 			</div>
 
-			<div class="flex items-center justify-center gap-2.5 px-3 py-5">
+			<div
+				class="flex min-w-0 items-center justify-center gap-2 px-2 py-4 sm:gap-2.5 sm:px-3 sm:py-5"
+			>
 				<MessageCircleQuestion
-					size={34}
 					strokeWidth={1.5}
-					class="shrink-0 text-[#675e56] dark:text-[#a69d95]"
+					class="h-6 w-6 shrink-0 text-[#675e56] sm:h-8 sm:w-8 dark:text-[#a69d95]"
 					aria-hidden="true"
 				/>
-				<span class="text-lg font-medium">
+				<span class="text-center text-sm leading-tight font-medium break-words sm:text-lg">
 					{formatEnumLabel('extractions.profileValues', extraction.profile)}
 				</span>
 			</div>
