@@ -15,10 +15,14 @@
 </script>
 
 <tr class="border-b border-[#e7e2da] last:border-b-0 dark:border-[#292420]">
-	<td class="px-1 py-2.5">{extraction.grind ?? '–'}</td>
-	<td class="px-1 py-2.5">{extraction.in != null ? `${extraction.in}g` : '–'}</td>
-	<td class="px-1 py-2.5">{extraction.time != null ? `${extraction.time}s` : '–'}</td>
-	<td class="px-1 py-2.5">{extraction.out != null ? `${extraction.out}g` : '–'}</td>
-	<td class="px-1 py-2.5">{formatEnumLabel('extractions.flowValues', extraction.flow)}</td>
-	<td class="px-1 py-2.5">{formatEnumLabel('extractions.profileValues', extraction.profile)}</td>
+	<td class="px-0.5 py-2.5 sm:px-1">{extraction.grind ?? '–'}</td>
+	<td class="px-0.5 py-2.5 sm:px-1">{extraction.in != null ? `${extraction.in}g` : '–'}</td>
+	<td class="px-0.5 py-2.5 sm:px-1">{extraction.time != null ? `${extraction.time}s` : '–'}</td>
+	<td class="px-0.5 py-2.5 sm:px-1">{extraction.out != null ? `${extraction.out}g` : '–'}</td>
+	<td class="px-0.5 py-2.5 leading-tight break-words sm:px-1">
+		{formatEnumLabel('extractions.flowValues', extraction.flow)}
+	</td>
+	<td class="px-0.5 py-2.5 leading-tight break-words sm:px-1">
+		{formatEnumLabel('extractions.profileValues', extraction.profile)}
+	</td>
 </tr>

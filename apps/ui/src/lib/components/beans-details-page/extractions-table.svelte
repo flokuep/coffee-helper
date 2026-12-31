@@ -19,9 +19,17 @@
 			{t('extractions.previous')}
 		</h2>
 		<div
-			class="overflow-x-auto rounded-2xl border border-[#e7e2da] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_12px_rgba(28,25,23,0.04)] dark:border-[#2b2623] dark:bg-[#1a1715] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_6px_18px_rgba(0,0,0,0.22)]"
+			class="overflow-hidden rounded-2xl border border-[#e7e2da] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_12px_rgba(28,25,23,0.04)] dark:border-[#2b2623] dark:bg-[#1a1715] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_6px_18px_rgba(0,0,0,0.22)]"
 		>
-			<table class="w-full table-fixed text-center text-[13px] tabular-nums">
+			<table class="w-full table-fixed text-center text-xs tabular-nums sm:text-[13px]">
+				<colgroup>
+					<col class="w-[12%]" />
+					<col class="w-[12%]" />
+					<col class="w-[12%]" />
+					<col class="w-[12%]" />
+					<col class="w-[26%]" />
+					<col class="w-[26%]" />
+				</colgroup>
 				<thead>
 					<tr
 						class="border-b border-[#e7e2da] text-[#675e56] dark:border-[#292420] dark:text-[#a69d95]"
