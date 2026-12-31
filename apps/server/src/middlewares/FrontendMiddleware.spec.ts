@@ -44,9 +44,59 @@ describe('FrontendMiddleware', () => {
       sendFile: jest.fn(),
     } as any;
 
-    await middleware.use({ path: '/../../etc/passwd.js' } as any, res, next);
+    await middleware.use(
+      { baseUrl: '/../../etc/passwd.js', path: '/' } as any,
+      res,
+      next,
+    );
 
     expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.sendFile).not.toHaveBeenCalled();
+  });
+
+  it('should serve static JS modules using req.baseUrl when req.path is "/"', async () => {
+    const next = jest.fn();
+    const res = {
+      status: jest.fn().mockReturnThis(),
+      send: jest.fn(),
+      sendFile: jest.fn(),
+      type: jest.fn().mockReturnThis(),
+      header: jest.fn().mockReturnThis(),
+    } as any;
+
+    await middleware.use(
+      { baseUrl: '/_app/immutable/entry/start.js', path: '/' } as any,
+      res,
+      next,
+    );
+
+    expect(res.sendFile).toHaveBeenCalledTimes(1);
+    const sentPath = res.sendFile.mock.calls[0][0] as string;
+    expect(
+      sentPath.endsWith(
+        path.join('ui', 'build', '_app', 'immutable', 'entry', 'start.js'),
+      ),
+    ).toBe(true);
+    expect(res.type).not.toHaveBeenCalled();
+  });
+
+  it('should skip Swagger OpenAPI JSON and API routes via req.baseUrl', async () => {
+    const next = jest.fn();
+    const res = {
+      status: jest.fn().mockReturnThis(),
+      send: jest.fn(),
+      sendFile: jest.fn(),
+    } as any;
+
+    await middleware.use({ baseUrl: '/api/bean', path: '/' } as any, res, next);
+    await middleware.use({ baseUrl: '/api-json', path: '/' } as any, res, next);
+    await middleware.use(
+      { baseUrl: '/auth/login', path: '/' } as any,
+      res,
+      next,
+    );
+
+    expect(next).toHaveBeenCalledTimes(3);
     expect(res.sendFile).not.toHaveBeenCalled();
   });
 });

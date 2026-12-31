@@ -5,6 +5,7 @@ import * as path from 'path';
 
 const ALLOWED_EXTENSIONS = new Set([
   '.js',
+  '.mjs',
   '.ico',
   '.css',
   '.png',
@@ -56,10 +57,15 @@ export class FrontendMiddleware implements NestMiddleware {
   }
 
   async use(req: Request, res: Response, next: NextFunction) {
-    const requestPath = req.path || req.baseUrl || '/';
+    // NestJS forRoutes('*path') mounts middleware at the matched prefix,
+    // so req.path is '/' while req.baseUrl contains the actual request path.
+    const rawPath = req.baseUrl || req.path || '/';
+    const requestPath = rawPath.split('?')[0];
 
     if (
       requestPath === '/api' ||
+      requestPath === '/api-json' ||
+      requestPath === '/api-yaml' ||
       requestPath.startsWith('/api/') ||
       requestPath.startsWith('/auth/')
     ) {
